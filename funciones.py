@@ -6,7 +6,10 @@
 Este archivo contiene todas las funciones necesarias para el funcionamiento del programa
 """
 
-def calculo_costes(horas_slicer: float, gramos_slicer: int, horas_mano: int) -> float:
+from classes import CrealityCR10, AnetA8, PLA, PETG, ABS, ASA, TPU
+from classes import Impresora3D, Filamento
+
+def calcular_costes(impresora: str, filamento: str, horas_slicer: float, gramos_slicer: int, horas_mano: int) -> float:
     """
     Función encargada de calcular los costes de un servicio de impresión
     Args:
@@ -17,5 +20,4 @@ def calculo_costes(horas_slicer: float, gramos_slicer: int, horas_mano: int) -> 
     Devuelve:
         - Costes de producción
     """
-
     pass

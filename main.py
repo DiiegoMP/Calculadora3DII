@@ -5,25 +5,13 @@ Diego Miguel Picazo
 Diciembre 2026
 """
 
-from utils import crear_menu, leer_float, leer_int
-from funciones import calculo_costes
+from utils import crear_menu, leer_float, leer_int, leer_cadena
+from funciones import calcular_costes
 from classes import Impresora3D
 import time
 
-
-CrealityCR10 = Impresora3D("Creality", "CR10 v3", 430)
-AnetA8 = Impresora3D ("Anet", "A8", 150)
-
-def setup ():
-    """
-    Con esta función estableceremos las variables necesarias para el funcionamiento del programa.
-    Estas función es temporal hasta que se puedan crear, almacenar y guardar de manera permanente las variables.
-    """
-    pass
-
-
 def main():
-    #Función main que pedirá introducir la cantidad de horas y el uso de filamentos estimado por el slicer
+    #Función main que mostrará un menú de opciones
 
     opciones_menu = [
         "Calcular costes",
@@ -33,17 +21,20 @@ def main():
     print ("\n¡Bienvenido a la Calculadora 3DII!")
     time.sleep(1)
 
-    setup()
     while True:
 
         opcion = crear_menu(opciones_menu)
 
         # OPCION 1 - Calcular costes
         if opcion == 1:
-            horas_slicer = leer_float("Introduzca el número de horas en imprimir estimadas por el slicer: ")
-            gramos_slicer = leer_int("Introduzca los gramos consumidos estimados por el slicer: ")
+            impresora = leer_cadena ("Introduzca la impresora que va a utilizar {CR10, A8}: ")
+            filamento = leer_cadena ("Filamento que va a utilizar (ABS, ASA, PETG, PLA, TPU...): ")
+            horas_slicer = leer_float("Horas en imprimir estimadas por el slicer (tipo float): ")
+            gramos_slicer = leer_int("Gramos consumidos estimados por el slicer(tipo int): ")
             horas_mano_de_obra = leer_float("Introduzca las horas de mano de obra estimadas: ")
+            calcular_costes (impresora, filamento, horas_slicer, gramos_slicer, horas_mano_de_obra)
 
+            print(f"{impresora}, {filamento}, {horas_slicer}, {gramos_slicer}, {horas_mano_de_obra}")
         # OPCION 2 - Ver Impresoras
         elif opcion == 2:
             pass
