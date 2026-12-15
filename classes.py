@@ -12,13 +12,7 @@ class Impresora3D:
     Representa la ficha de una impresora.
     """
 
-    def __init__ (self, marca: str = "",
-                  modelo: str = "",
-                  precio_compra: float = 0.0,
-                  consumo_watios: int = 0,
-                  vida_util_horas: int = 2000,
-                  coste_mantenimiento: float = 0.0
-                  ):
+    def __init__ (self, marca: str = "", modelo: str = "", precio_compra: float = 0.0, consumo_watios: int = 0, vida_util_horas: int = 2000, coste_mantenimiento: float = 0.0):
 
         self._marca = marca
         self._modelo = modelo
@@ -133,8 +127,8 @@ class Filamento:
 
 
 #Variables temporales hasta tener gestión de las mismas y guardado permanente.
-creality_cr10 = Impresora3D ("Creality", "CR10 v3", 430)
-anet_a8 = Impresora3D ("Anet", "A8", 150)
+creality_cr10 = Impresora3D ("Creality", "CR10 v3", 430, 250, 4000, 0.06 )
+anet_a8 = Impresora3D ("Anet", "A8", 150, 200, 2000, 0.05)
 
 pla = Filamento ("PLA", 20, 1000)
 abs_filamento = Filamento ("ABS", 0)

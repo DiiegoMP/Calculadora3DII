@@ -7,7 +7,7 @@ Este archivo contiene todas las funciones necesarias para el funcionamiento del 
 """
 
 from classes import creality_cr10, anet_a8, pla, petg, asa, abs_filamento, tpu
-from classes import Impresora3D, Filamento
+from utils import leer_cadena, leer_float, leer_int
 
 def calcular_costes ()-> float:
     """

@@ -5,9 +5,9 @@ Diego Miguel Picazo
 Diciembre 2026
 """
 
-from utils import crear_menu, leer_float, leer_int, leer_cadena
+from utils import crear_menu
 from funciones import calcular_costes
-from classes import creality_cr10, anet_a8, pla, abs_filamento, petg, asa, tpu
+#from classes import creality_cr10, anet_a8, pla, abs_filamento, petg, asa, tpu
 import time
 
 def main():

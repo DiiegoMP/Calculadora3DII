@@ -30,8 +30,6 @@ def leer_cadena(mensaje: str = "Introduce un texto: ") -> str:
     Returns:
         str: La cadena de texto introducida.
     """
-    if not mensaje:
-        mensaje = "Introduce un texto: "
 
     while True:
         entrada = input(mensaje).strip()
@@ -45,9 +43,6 @@ def leer_float(mensaje: str = "Introduce un número decimal: ") -> float:
     Lee un número decimal del teclado con validación.
     """
 
-    if not mensaje:
-        mensaje = "Introduce un número decimal: "
-
     while True:
         opcion = input(f"{mensaje}")
         try:
@@ -60,9 +55,6 @@ def leer_int(mensaje: str = "Introduce un número entero: ") -> int:
     """
     Lee un número entero del teclado con validación.
     """
-    if not mensaje:
-        mensaje = "Introduce un número entero: "
-
 
     while True:
         opcion = input(f"{mensaje}")
