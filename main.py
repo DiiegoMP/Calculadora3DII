@@ -18,6 +18,7 @@ def main():
         "Ver Impresoras",
         "Salir",
     ]
+
     print ("\n¡Bienvenido a la Calculadora 3DII!")
     time.sleep(1)
 
@@ -32,9 +33,13 @@ def main():
             horas_slicer = leer_float("Horas en imprimir estimadas por el slicer (tipo float): ")
             gramos_slicer = leer_int("Gramos consumidos estimados por el slicer(tipo int): ")
             horas_mano_de_obra = leer_float("Introduzca las horas de mano de obra estimadas: ")
-            calcular_costes (impresora, filamento, horas_slicer, gramos_slicer, horas_mano_de_obra)
 
-            print(f"{impresora}, {filamento}, {horas_slicer}, {gramos_slicer}, {horas_mano_de_obra}")
+            #Falta obtener el precio del filamento
+            precio_filamento = 16,00
+            calcular_costes (impresora, precio_filamento, horas_slicer, gramos_slicer, horas_mano_de_obra)
+
+            print(f"Debug: {impresora}, {filamento}, {horas_slicer}, {gramos_slicer}, {horas_mano_de_obra}")
+
         # OPCION 2 - Ver Impresoras
         elif opcion == 2:
             pass

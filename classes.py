@@ -12,10 +12,20 @@ class Impresora3D:
     Representa la ficha de una impresora.
     """
 
-    def __init__ (self, marca: str = "", modelo: str = "", precio_compra: int = 0):
+    def __init__ (self, marca: str = "",
+                  modelo: str = "",
+                  precio_compra: float = 0.0,
+                  consumo_watios: int = 0,
+                  vida_util_horas: int = 2000,
+                  coste_mantenimiento: float = 0.0
+                  ):
+
         self._marca = marca
         self._modelo = modelo
         self._precio_compra = precio_compra
+        self._consumo_watios = consumo_watios
+        self._vida_util_horas = vida_util_horas
+        self._coste_mantenimiento = coste_mantenimiento
 
     # PROPIEDADES (GETTERS Y SETTERS)
 
@@ -36,12 +46,45 @@ class Impresora3D:
         self._modelo = valor
 
     @property
-    def precio_compra(self) -> int:
+    def precio_compra(self) -> float:
         return self._precio_compra
 
-    @modelo.setter
-    def precio_compra(self, valor: int) -> None:
+    @precio_compra.setter
+    def precio_compra(self, valor: float) -> None:
         self._precio_compra = valor
+
+    @property
+    def consumo_watios (self) -> int:
+        return self._consumo_watios
+
+    @consumo_watios.setter
+    def consumo_watios (self, valor: int) -> None:
+        self._consumo_watios = valor
+
+    @property
+    def vida_util_horas (self) -> int:
+        return self._vida_util_horas
+
+    @vida_util_horas.setter
+    def vida_util_horas (self, valor: int) -> None:
+        self._vida_util_horas = valor
+
+    @property
+    def coste_mantenimiento (self) -> float:
+        return self._coste_mantenimiento
+
+    @coste_mantenimiento.setter
+    def coste_mantenimiento (self, valor: float) -> None:
+        self._coste_mantenimiento = valor
+
+    @property
+    def amortizacion_hora (self) -> float:
+        # Coste por hora del desgaste de la impresora
+        if self._vida_util_horas <= 0:
+            return 0.0
+
+        #Dividimos precio_compra / vida_util y sumamos el coste de mantenimiento de la impresora
+        return round (self._precio_compra / self._vida_util_horas, 4) + self._coste_mantenimiento
 
 
 class Filamento:
@@ -50,16 +93,17 @@ class Filamento:
     Representa la ficha de un filamento.
     """
 
-    def __init__ (self, tipo: str = "", precio: float = 0):
+    def __init__ (self, tipo: str = "", precio: float = 0.0, gramos: int = 1000):
         self._tipo = tipo
         self._precio = precio
+        self._gramos = gramos
 
     @property
     def tipo (self) -> str:
         return self._tipo
 
     @tipo.setter 
-    def tipo(self, valor: str) -> None:
+    def tipo (self, valor: str) -> None:
         self._tipo = valor
 
     @property
@@ -67,16 +111,33 @@ class Filamento:
         return self._precio
 
     @precio.setter
-    def precio(self, valor: float) -> None:
+    def precio (self, valor: float) -> None:
         self._precio = valor
+
+    @property
+    def gramos (self) -> int:
+        return self._gramos
+
+    @gramos.setter
+    def gramos (self, valor: int) -> None:
+        self._gramos = valor
+
+    @property
+    def precio_gramo(self) -> float:
+        #Calcula automaticamente el precio por gramo
+        if self._gramos <= 0:
+            #Prevenimos dividir entre 0
+            return 0.0
+        else:
+            return round (self._precio / self._gramos, 4)
 
 
 #Variables temporales hasta tener gestión de las mismas y guardado permanente.
-CrealityCR10 = Impresora3D ("Creality", "CR10 v3", 430)
-AnetA8 = Impresora3D ("Anet", "A8", 150)
+creality_cr10 = Impresora3D ("Creality", "CR10 v3", 430)
+anet_a8 = Impresora3D ("Anet", "A8", 150)
 
-PLA = Filamento ("PLA", 0)
-ABS = Filamento ("ABS", 0)
-PETG = Filamento ("PETG", 0)
-ASA = Filamento ("ASA", 0)
-TPU = Filamento ("TPU", 0)
+pla = Filamento ("PLA", 20, 1000)
+abs_filamento = Filamento ("ABS", 0)
+petg = Filamento ("PETG", 0)
+asa = Filamento ("ASA", 0)
+tpu = Filamento ("TPU", 0)
