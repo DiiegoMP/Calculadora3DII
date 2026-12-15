@@ -1,11 +1,17 @@
 """
-Calculadora3DII
+Calculadora 3DII
 
 Diego Miguel Picazo
+Diciembre 2026
 """
 
 from utils import crear_menu, leer_float, leer_int
 from funciones import calculo_costes
+from classes import Impresora3D
+
+
+CrealityCR10 = Impresora3D("Creality", "CR10 v3", 430)
+AnetA8 = Impresora3D ("Anet", "A8", 150)
 
 
 def main():
@@ -13,6 +19,7 @@ def main():
 
     opciones_menu = [
         "Calcular costes",
+        "Ver Impresoras"
         "Salir",
     ]
 
@@ -26,8 +33,12 @@ def main():
             gramos_slicer = leer_int("Introduzca los gramos consumidos estimados por el slicer: ")
             horas_mano_de_obra = leer_float("Introduzca las horas de mano de obra estimadas: ")
 
-        # OPCION 2 - Salir del programa
+        # OPCION 2 - Ver Impresoras
         elif opcion == 2:
+            pass
+
+        # OPCION 3 - Salir del programa
+        elif opcion == 3:
             print ("Saliendo del programa...")
             break
 

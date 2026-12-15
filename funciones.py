@@ -1,6 +1,6 @@
 """
 ==========================
-    ARCHIVO funciones.py
+    funciones.py
 ==========================
 
 Este archivo contiene todas las funciones necesarias para el funcionamiento del programa
