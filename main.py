@@ -8,10 +8,18 @@ Diciembre 2026
 from utils import crear_menu, leer_float, leer_int
 from funciones import calculo_costes
 from classes import Impresora3D
+import time
 
 
 CrealityCR10 = Impresora3D("Creality", "CR10 v3", 430)
 AnetA8 = Impresora3D ("Anet", "A8", 150)
+
+def setup ():
+    """
+    Con esta función estableceremos las variables necesarias para el funcionamiento del programa.
+    Estas función es temporal hasta que se puedan crear, almacenar y guardar de manera permanente las variables.
+    """
+    pass
 
 
 def main():
@@ -19,10 +27,13 @@ def main():
 
     opciones_menu = [
         "Calcular costes",
-        "Ver Impresoras"
+        "Ver Impresoras",
         "Salir",
     ]
+    print ("\n¡Bienvenido a la Calculadora 3DII!")
+    time.sleep(1)
 
+    setup()
     while True:
 
         opcion = crear_menu(opciones_menu)
