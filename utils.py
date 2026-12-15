@@ -60,13 +60,13 @@ def leer_int(mensaje: str = "Introduce un número entero: ") -> int:
     """
     Lee un número entero del teclado con validación.
     """
-
     if not mensaje:
         mensaje = "Introduce un número entero: "
+
 
     while True:
         opcion = input(f"{mensaje}")
         try:
             return int(opcion)
         except ValueError:
-            print("Entrada no válida. Por favor, introduce un número entero.")
+            print("Entrada no válida.")

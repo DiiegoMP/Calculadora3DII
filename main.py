@@ -7,7 +7,7 @@ Diciembre 2026
 
 from utils import crear_menu, leer_float, leer_int, leer_cadena
 from funciones import calcular_costes
-from classes import Impresora3D
+from classes import creality_cr10, anet_a8, pla, abs_filamento, petg, asa, tpu
 import time
 
 def main():
@@ -28,17 +28,8 @@ def main():
 
         # OPCION 1 - Calcular costes
         if opcion == 1:
-            impresora = leer_cadena ("Introduzca la impresora que va a utilizar {CR10, A8}: ")
-            filamento = leer_cadena ("Filamento que va a utilizar (ABS, ASA, PETG, PLA, TPU...): ")
-            horas_slicer = leer_float("Horas en imprimir estimadas por el slicer (tipo float): ")
-            gramos_slicer = leer_int("Gramos consumidos estimados por el slicer(tipo int): ")
-            horas_mano_de_obra = leer_float("Introduzca las horas de mano de obra estimadas: ")
 
-            #Falta obtener el precio del filamento
-            precio_filamento = 16,00
-            calcular_costes (impresora, precio_filamento, horas_slicer, gramos_slicer, horas_mano_de_obra)
-
-            print(f"Debug: {impresora}, {filamento}, {horas_slicer}, {gramos_slicer}, {horas_mano_de_obra}")
+            calcular_costes ()
 
         # OPCION 2 - Ver Impresoras
         elif opcion == 2:

@@ -9,7 +9,7 @@ Este archivo contiene todas las funciones necesarias para el funcionamiento del 
 from classes import creality_cr10, anet_a8, pla, petg, asa, abs_filamento, tpu
 from classes import Impresora3D, Filamento
 
-def calcular_costes(impresora: str, precio_filamento: int, horas_slicer: float, gramos_slicer: int, horas_mano: int) -> float:
+def calcular_costes ()-> float:
     """
     Función encargada de calcular los costes de un servicio de impresión
     Args:
@@ -20,4 +20,10 @@ def calcular_costes(impresora: str, precio_filamento: int, horas_slicer: float, 
     Devuelve:
         - Costes de producción
     """
+    impresora = leer_cadena ("Introduzca la impresora que va a utilizar {CR10, A8}: ")
+    filamento = leer_cadena ("Filamento que va a utilizar (ABS, ASA, PETG, PLA, TPU...): ")
+    horas_slicer = leer_float("Horas en imprimir estimadas por el slicer (tipo float): ")
+    gramos_slicer = leer_int("Gramos consumidos estimados por el slicer(tipo int): ",)
+    horas_mano_de_obra = leer_float("Introduzca las horas de mano de obra estimadas: ")
+
     pass
