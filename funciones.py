@@ -6,10 +6,10 @@
 Este archivo contiene todas las funciones necesarias para el funcionamiento del programa
 """
 
-from classes import creality_cr10, anet_a8, pla, petg, asa, abs_filamento, tpu
+from classes import creality_cr10, anet_a8, pla, petg, asa, abs_filamento, tpu, margen_error, margen_horas, margen_uso_filamento, precio_hora_mano_de_obra, precio_kwh
 from utils import leer_cadena, leer_float, leer_int
 
-def calcular_costes ()-> float:
+def calcular_costes ()-> None:
     """
     Función encargada de calcular los costes de un servicio de impresión
     Args:
@@ -24,6 +24,47 @@ def calcular_costes ()-> float:
     filamento = leer_cadena ("Filamento que va a utilizar (ABS, ASA, PETG, PLA, TPU...): ")
     horas_slicer = leer_float("Horas en imprimir estimadas por el slicer (tipo float): ")
     gramos_slicer = leer_int("Gramos consumidos estimados por el slicer(tipo int): ",)
-    horas_mano_de_obra = leer_float("Introduzca las horas de mano de obra estimadas: ")
+    horas_mano_de_obra = leer_float("Horas de mano de obra estimadas: ")
 
+    #Aplicamos factores del margen de gramos usados y horas
+    total_horas = horas_slicer * (1+margen_horas)
+    total_gramos = gramos_slicer *(1+margen_uso_filamento)
+
+
+    if filamento == "PLA":
+        coste_gasto_filamento = total_gramos * pla.precio_gramo
+
+    elif filamento == "ABS":
+        coste_gasto_filamento = total_gramos * abs_filamento.precio_gramo
+
+    elif filamento == "ASA":
+        coste_gasto_filamento = total_gramos * asa.precio_gramo 
+
+    elif filamento == "PETG":
+        coste_gasto_filamento = total_gramos * petg.precio_gramo
+
+    elif filamento == "TPU":
+        coste_gasto_filamento = total_gramos * tpu.precio_gramo
+
+    coste_gasto_filamento = round (coste_gasto_filamento, 2)
+
+
+    #CREALITY CR10 v3
+    if impresora == "CR10":
+        gasto_luz = total_horas * creality_cr10.consumo_kw
+        coste_luz = round (gasto_luz * precio_kwh, 2)
+        coste_amortizacion_impresora = round (total_horas * creality_cr10.amortizacion_hora, 2)
+
+
+    coste_mano_de_obra = precio_hora_mano_de_obra * horas_mano_de_obra
+    coste_total_produccion = coste_gasto_filamento + coste_amortizacion_impresora + coste_luz + coste_mano_de_obra
+
+
+    print (f"\nTotal horas de impresión: {total_horas}")
+    print (f"\nTotal gasto de filamento: {total_gramos}, {coste_gasto_filamento}€")
+    print (f"\nGasto de luz: {gasto_luz} kWh, {coste_luz}€")
+    print (f"\nAmortización impresora: {coste_amortizacion_impresora}€")
+    print (f"\nCoste mano de obra: {coste_mano_de_obra}€")
+    print ("\n============")
+    print (f"\nCoste total del servicio: {coste_total_produccion}€")
     pass

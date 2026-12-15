@@ -12,12 +12,12 @@ class Impresora3D:
     Representa la ficha de una impresora.
     """
 
-    def __init__ (self, marca: str = "", modelo: str = "", precio_compra: float = 0.0, consumo_watios: int = 0, vida_util_horas: int = 2000, coste_mantenimiento: float = 0.0):
+    def __init__ (self, marca: str = "", modelo: str = "", precio_compra: float = 0.0, consumo_vatios: int = 0, vida_util_horas: int = 2000, coste_mantenimiento: float = 0.0):
 
         self._marca = marca
         self._modelo = modelo
         self._precio_compra = precio_compra
-        self._consumo_watios = consumo_watios
+        self._consumo_kw = consumo_vatios / 1000
         self._vida_util_horas = vida_util_horas
         self._coste_mantenimiento = coste_mantenimiento
 
@@ -48,12 +48,12 @@ class Impresora3D:
         self._precio_compra = valor
 
     @property
-    def consumo_watios (self) -> int:
-        return self._consumo_watios
+    def consumo_kw (self) -> int:
+        return self._consumo_kw
 
-    @consumo_watios.setter
-    def consumo_watios (self, valor: int) -> None:
-        self._consumo_watios = valor
+    @consumo_kw.setter
+    def consumo_kw (self, valor: int) -> None:
+        self._consumo_kw = valor
 
     @property
     def vida_util_horas (self) -> int:
@@ -129,6 +129,12 @@ class Filamento:
 #Variables temporales hasta tener gestión de las mismas y guardado permanente.
 creality_cr10 = Impresora3D ("Creality", "CR10 v3", 430, 250, 4000, 0.06 )
 anet_a8 = Impresora3D ("Anet", "A8", 150, 200, 2000, 0.05)
+margen_uso_filamento = 0.05
+margen_horas = 0.1
+margen_error = 0.08
+precio_hora_mano_de_obra = 13
+precio_kwh = 0.13
+
 
 pla = Filamento ("PLA", 20, 1000)
 abs_filamento = Filamento ("ABS", 0)
