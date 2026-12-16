@@ -1,7 +1,7 @@
 """
-==========================
-        utils.py
-==========================
+================
+    utils.py
+================
 """
 
 def crear_menu(opciones_menu: list, texto_cabezera: str = "--- MENÚ DE OPCIONES ---") -> int:

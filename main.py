@@ -8,7 +8,9 @@ Diciembre 2026
 
 from data import impresoras, filamentos, MARGEN_BENEFICIO
 from utils import crear_menu, leer_float, leer_int
-from funciones import calcular_costes_produccion
+from funciones import calcular_costes_produccion, seleccionar_impresora, seleccionar_filamento
+from menus import submenu_gestion_impresoras
+
 import time
 
 def main():
@@ -16,7 +18,7 @@ def main():
 
     opciones_menu = [
         "Calcular costes",
-        "Mostrar impresoras",
+        "Gestionar impresoras",
         "Mostrar filamentos",
         "Salir",
     ]
@@ -32,17 +34,13 @@ def main():
         if opcion == 1:
             #Creamos una lista con las impresoras y los filamentos y creamos un menú con las que hay
 
-            lista_impresoras = list (impresoras.keys())
-            indice_impresora = crear_menu (lista_impresoras, "--- Seleccione una impresora de la lista --- ") -1 #Obtenemos la entrada del usuario y le restamos uno para conocer en que índice real de la lista se encuentra la impresora elegida.
-            impresora_seleccionada = impresoras[lista_impresoras[indice_impresora]]
 
-            lista_filamentos = list (filamentos.keys())
-            indice_filamento = crear_menu (lista_filamentos, "--- Seleccione un filamento de la lista ---") -1 #Obtenemos la entrada del usuario y le restamos uno para conocer en que índice real de la lista se encuentra la impresora elegida.
-            filamentos_seleccionado = filamentos[lista_filamentos[indice_filamento]]
+            impresora_seleccionada = seleccionar_impresora ()
+            filamentos_seleccionado = seleccionar_filamento ()
 
-            horas_slicer = leer_float("Horas en imprimir estimadas por el slicer: ")
+            horas_slicer = leer_float("Horas estimadas por el slicer: ")
             gramos_slicer = leer_int("Gramos consumidos estimados por el slicer: ")
-            horas_mano_de_obra = leer_float("Horas de mano de obra estimadas: ")
+            horas_mano_de_obra = leer_float("Horas de mano de obra: ")
 
             resultado = calcular_costes_produccion (impresora_seleccionada, filamentos_seleccionado, horas_slicer, gramos_slicer, horas_mano_de_obra)
 
@@ -57,12 +55,9 @@ def main():
             print (f"Precio de venta con un {MARGEN_BENEFICIO*100}% de beneficio: {resultado['precio_venta']}")   
         # FIN OPCIÓN 1
 
-        # OPCION 2 - Ver impresoras
+        # OPCION 2 - Gestión impresoras
         elif opcion == 2:
-            print ("\n=== IMPRESORAS GUARDADAS ===")
-            for impresora in impresoras.values():
-                print(impresora)
-                print()
+            submenu_gestion_impresoras()
         # FIN OPCIÓN 2
 
         # OPCION 3 - Ver filamentos
@@ -78,7 +73,7 @@ def main():
             print ("Saliendo del programa...")
             break
 
-        input ("\nPulse intro para continuar...")    
+        #input ("\nPulse intro para continuar...")    
         time.sleep (1)
 
 if __name__ == "__main__":

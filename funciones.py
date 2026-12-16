@@ -6,8 +6,9 @@
 Este archivo contiene todas las funciones necesarias para el funcionamiento del programa
 """
 
-from data import MARGEN_ERROR, MARGEN_HORAS, MARGEN_USO_FILAMENTO, PRECIO_HORA_MANO_DE_OBRA,PRECIO_KWH, MARGEN_BENEFICIO
+from data import MARGEN_ERROR, MARGEN_HORAS, MARGEN_USO_FILAMENTO, PRECIO_HORA_MANO_DE_OBRA,PRECIO_KWH, MARGEN_BENEFICIO, impresoras, filamentos
 from clases import Impresora3D, Filamento
+from utils import crear_menu
 
 
 def calcular_costes_produccion (impresora: Impresora3D, filamento: Filamento, horas_slicer: float, gramos_slicer: int, horas_mano_de_obra: float)-> dict:
@@ -53,3 +54,18 @@ def calcular_costes_produccion (impresora: Impresora3D, filamento: Filamento, ho
         "precio_venta": round (precio_venta, 2)
     }
     
+
+def seleccionar_impresora ():
+
+    lista_impresoras = list (impresoras.keys())
+    indice_impresora = crear_menu (lista_impresoras, "--- Seleccione una impresora de la lista --- ") -1 #Obtenemos la entrada del usuario y le restamos uno para conocer en que índice real de la lista se encuentra la impresora elegida.
+    
+    return impresoras[lista_impresoras[indice_impresora]]
+
+
+def seleccionar_filamento ():
+    
+    lista_filamentos = list (filamentos.keys())
+    indice_filamento = crear_menu (lista_filamentos, "--- Seleccione un filamento de la lista ---") -1 #Obtenemos la entrada del usuario y le restamos uno para conocer en que índice real de la lista se encuentra la impresora elegida.
+            
+    return filamentos[lista_filamentos[indice_filamento]]
