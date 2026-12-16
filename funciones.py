@@ -56,7 +56,7 @@ def calcular_costes ()-> None:
         coste_amortizacion_impresora = round (total_horas * creality_cr10.amortizacion_hora, 2)
 
 
-    coste_mano_de_obra = precio_hora_mano_de_obra * horas_mano_de_obra
+    coste_mano_de_obra = round (precio_hora_mano_de_obra * horas_mano_de_obra, 2)
     coste_total_produccion = coste_gasto_filamento + coste_amortizacion_impresora + coste_luz + coste_mano_de_obra
 
 
