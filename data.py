@@ -4,7 +4,7 @@
  La idea es tener un almacenamiento permanente de estas variables para poder crear, modificar o eliminar según convenga.
  """
 
-from classes import Impresora3D, Filamento
+from clases import Impresora3D, Filamento
 creality_cr10 = Impresora3D (
     "Creality", #Marca
     "CR10 v3", #Modelo

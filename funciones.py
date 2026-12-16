@@ -7,7 +7,7 @@ Este archivo contiene todas las funciones necesarias para el funcionamiento del 
 """
 
 from data import MARGEN_ERROR, MARGEN_HORAS, MARGEN_USO_FILAMENTO, PRECIO_HORA_MANO_DE_OBRA,PRECIO_KWH, MARGEN_BENEFICIO
-from classes import Impresora3D, Filamento
+from clases import Impresora3D, Filamento
 
 
 def calcular_costes_produccion (impresora: Impresora3D, filamento: Filamento, horas_slicer: float, gramos_slicer: int, horas_mano_de_obra: float)-> dict:
