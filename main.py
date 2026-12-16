@@ -3,6 +3,7 @@ Calculadora 3DII
 
 Diego Miguel Picazo
 Diciembre 2026
+test
 """
 
 from utils import crear_menu
