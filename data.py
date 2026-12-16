@@ -2,9 +2,7 @@
  VARIABLES TEMPORALES
 
  La idea es tener un almacenamiento permanente de estas variables para poder crear, modificar o eliminar según convenga.
- Por el momento 
-
-"""
+ """
 
 from classes import Impresora3D, Filamento
 creality_cr10 = Impresora3D (

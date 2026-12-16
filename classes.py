@@ -17,7 +17,7 @@ class Impresora3D:
         self._marca = marca
         self._modelo = modelo
         self._precio_compra = precio_compra
-        self._consumo_kw = consumo_vatios / 1000
+        self._consumo_vatios = consumo_vatios
         self._vida_util_horas = vida_util_horas
         self._coste_mantenimiento = coste_mantenimiento
 
@@ -51,12 +51,17 @@ class Impresora3D:
 
 
     @property
-    def consumo_kw (self) -> float:
+    def consumo_vatios (self) -> float:
         return self._consumo_kw
 
-    @consumo_kw.setter
-    def consumo_kw (self, valor: float) -> None:
-        self._consumo_kw = valor
+    @consumo_vatios.setter
+    def consumo_vatios (self, valor: float) -> None:
+        self._consumo_vatios = valor
+
+    @property
+    def consumo_kw (self) -> float:
+        #Convertimos automaticamente de vatios a kw
+        return self._consumo_vatios / 1000
 
 
     @property
@@ -85,7 +90,18 @@ class Impresora3D:
             return 0.0
 
         #Sumamos el coste de mantenimiento de la impresora para conocer el gasto de la propia impresora.
-        return round (self._precio_compra / self._vida_util_horas, 4) + self._coste_mantenimiento
+        return round ((self._precio_compra / self._vida_util_horas) + self._coste_mantenimiento , 4) 
+
+
+    #Cómo se verá el objeto cuando lo imprimamos por pantalla
+    def __str__ (self) -> str:
+        return (
+            f"--- {self._marca} {self._modelo} ---"
+            f"\nPrecio de compra: {self._precio_compra}€ "
+            f"\nConsumo: {self._consumo_vatios}w "
+            f"\nVida útil: {self._vida_util_horas}h"
+            f"\nAmortización por hora: {self.amortizacion_hora}€/h"
+        )
 
 
 class Filamento:
@@ -134,3 +150,11 @@ class Filamento:
         else:
             return round (self._precio / self._gramos, 4)
 
+
+    def __str__ (self) -> str:
+        return (
+            f"--- {self._tipo} ---"
+            f"\nPrecio: {self._precio}€"
+            f"\nPeso de la bobina: {self._gramos}g"
+            f"\nPrecio por gramo: {self.precio_gramo}€/h"
+        )

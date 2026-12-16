@@ -5,17 +5,6 @@ Diego Miguel Picazo
 Diciembre 2026
 """
 
-"""
-    print (f"\nTotal horas de impresión: {total_horas} horas")
-    print (f"Amortización impresora: {coste_amortizacion_impresora}€")
-    print (f"Total gasto de filamento: {total_gramos} gramos, {coste_gasto_filamento}€")
-    print (f"Gasto de luz: {gasto_luz} kWh, {coste_luz}€")
-    print (f"Coste mano de obra: {coste_mano_de_obra}€")
-    print ("\n======================")
-    print (f"\nCoste total de producción: {coste_total_produccion}€")
-    print (f"Precio de venta con un margen de beneficio de un {margen_beneficio*100}%: {precio_venta}")
-"""
-
 
 from data import impresoras, filamentos, MARGEN_BENEFICIO
 from utils import crear_menu, leer_float, leer_int
@@ -31,6 +20,7 @@ def main():
         "Mostrar filamentos",
         "Salir",
     ]
+    #Limpiamos la terminal
     print ("\n" * 100)
     print ("\n¡Bienvenido a la Calculadora 3DII!")
 
@@ -40,6 +30,7 @@ def main():
 
         # OPCION 1 - Calcular costes
         if opcion == 1:
+            #Creamos una lista con las impresoras y los filamentos y creamos un menú con las que hay
 
             lista_impresoras = list (impresoras.keys())
             indice_impresora = crear_menu (lista_impresoras, "--- Seleccione una impresora de la lista --- ") -1 #Obtenemos la entrada del usuario y le restamos uno para conocer en que índice real de la lista se encuentra la impresora elegida.
@@ -64,25 +55,30 @@ def main():
 
             print (f"\nCoste total de producción: {resultado['coste_total']}€")
             print (f"Precio de venta con un {MARGEN_BENEFICIO*100}% de beneficio: {resultado['precio_venta']}")   
-
-            input ("\nPulse intro para continuar...")
-
+        # FIN OPCIÓN 1
 
         # OPCION 2 - Ver impresoras
         elif opcion == 2:
-            pass
-
+            print ("\n=== IMPRESORAS GUARDADAS ===")
+            for impresora in impresoras.values():
+                print(impresora)
+                print()
+        # FIN OPCIÓN 2
 
         # OPCION 3 - Ver filamentos
         elif opcion == 3:
-            pass
+            print ("\n === FILAMENTOS GUARDADOS ===")
+            for filamento in filamentos.values():
+                print(filamento)
+                print()
 
 
         # OPCION 4 - Salir del programa
         elif opcion == 4:
             print ("Saliendo del programa...")
             break
-        
+
+        input ("\nPulse intro para continuar...")    
         time.sleep (1)
 
 if __name__ == "__main__":
