@@ -18,9 +18,8 @@ def main():
         "Ver Impresoras",
         "Salir",
     ]
-
+    print ("\n" * 100)
     print ("\n¡Bienvenido a la Calculadora 3DII!")
-    time.sleep(1)
 
     while True:
 
@@ -31,6 +30,8 @@ def main():
 
             calcular_costes ()
 
+            input ("Pulse intro para continuar...")
+
         # OPCION 2 - Ver Impresoras
         elif opcion == 2:
             pass
@@ -39,7 +40,8 @@ def main():
         elif opcion == 3:
             print ("Saliendo del programa...")
             break
-
+        
+        time.sleep (1)
 
 if __name__ == "__main__":
     main()

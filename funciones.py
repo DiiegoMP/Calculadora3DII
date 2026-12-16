@@ -30,24 +30,7 @@ def calcular_costes ()-> None:
     total_horas = horas_slicer * (1+margen_horas)
     total_gramos = gramos_slicer *(1+margen_uso_filamento)
 
-
-    if filamento == "PLA":
-        coste_gasto_filamento = total_gramos * pla.precio_gramo
-
-    elif filamento == "ABS":
-        coste_gasto_filamento = total_gramos * abs_filamento.precio_gramo
-
-    elif filamento == "ASA":
-        coste_gasto_filamento = total_gramos * asa.precio_gramo 
-
-    elif filamento == "PETG":
-        coste_gasto_filamento = total_gramos * petg.precio_gramo
-
-    elif filamento == "TPU":
-        coste_gasto_filamento = total_gramos * tpu.precio_gramo
-
-    coste_gasto_filamento = round (coste_gasto_filamento, 2)
-
+    coste_gasto_filamento = calcular_gasto_filamento (filamento, total_gramos)
 
     #CREALITY CR10 v3
     if impresora == "CR10":
@@ -57,14 +40,49 @@ def calcular_costes ()-> None:
 
 
     coste_mano_de_obra = round (precio_hora_mano_de_obra * horas_mano_de_obra, 2)
-    coste_total_produccion = coste_gasto_filamento + coste_amortizacion_impresora + coste_luz + coste_mano_de_obra
+    coste_total_produccion = round (coste_gasto_filamento + coste_amortizacion_impresora + coste_luz + coste_mano_de_obra, 2)
 
 
-    print (f"\nTotal horas de impresión: {total_horas}")
-    print (f"\nTotal gasto de filamento: {total_gramos}, {coste_gasto_filamento}€")
-    print (f"\nGasto de luz: {gasto_luz} kWh, {coste_luz}€")
-    print (f"\nAmortización impresora: {coste_amortizacion_impresora}€")
-    print (f"\nCoste mano de obra: {coste_mano_de_obra}€")
-    print ("\n============")
-    print (f"\nCoste total del servicio: {coste_total_produccion}€")
-    pass
+    print (f"\nTotal horas de impresión: {total_horas} horas")
+    print (f"Total gasto de filamento: {total_gramos} gramos, {coste_gasto_filamento}€")
+    print (f"Gasto de luz: {gasto_luz} kWh, {coste_luz}€")
+    print (f"Amortización impresora: {coste_amortizacion_impresora}€")
+    print (f"Coste mano de obra: {coste_mano_de_obra}€")
+    print ("\n======================")
+    print (f"\nCoste totales de producción: {coste_total_produccion}€")
+
+
+def calcular_gasto_filamento (tipo: str, total_gramos: float) -> float:
+    """
+    Función encargada de calcular el coste del gasto de filamento en función del tipo.
+    Args:
+        - tipo: string con el tipo de filamento
+        - total_gramos: gramos que consume según el slicer con un margen ya aplicado
+
+    Devuelve:
+        - coste_gasto_filamento: float con el coste del gasto de filamento
+    """
+
+
+    if tipo == "PLA":
+        gasto_filamento = total_gramos * pla.precio_gramo
+
+    elif filamento == "ABS":
+        gasto_filamento = total_gramos * abs_filamento.precio_gramo
+
+    elif filamento == "ASA":
+        gasto_filamento = total_gramos * asa.precio_gramo 
+
+    elif filamento == "PETG":
+        gasto_filamento = total_gramos * petg.precio_gramo
+
+    elif filamento == "TPU":
+        gasto_filamento = total_gramos * tpu.precio_gramo
+
+    else:
+        gasto_filamento = 0.0
+        return gasto_filamento
+
+    return round (gasto_filamento, 2)
+
+    
