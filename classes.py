@@ -93,7 +93,7 @@ class Impresora3D:
         return round ((self._precio_compra / self._vida_util_horas) + self._coste_mantenimiento , 4) 
 
 
-    #Cómo se verá el objeto cuando lo imprimamos por pantalla
+    #Cómo se verá el objeto cuando lo imprimimos por pantalla
     def __str__ (self) -> str:
         return (
             f"--- {self._marca} {self._modelo} ---"
@@ -150,7 +150,7 @@ class Filamento:
         else:
             return round (self._precio / self._gramos, 4)
 
-
+    #Como se verá Filamento cuando se imprima por pantalla
     def __str__ (self) -> str:
         return (
             f"--- {self._tipo} ---"
