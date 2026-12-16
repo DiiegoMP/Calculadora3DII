@@ -4,13 +4,13 @@
 ==========================
 """
 
-def crear_menu(opciones_menu: list) -> int:
+def crear_menu(opciones_menu: list, texto_cabezera: str = "--- MENÚ DE OPCIONES ---") -> int:
     """
     Muestra un menú de opciones y devuelve la opción seleccionada por el usuario.
     """
 
     while True:
-        print("\n--- MENÚ DE OPCIONES ---")
+        print(f"\n{texto_cabezera}")
         for i, opcion in enumerate(opciones_menu, start=1):
             print(f"{i}. {opcion}")
 

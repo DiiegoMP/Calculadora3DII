@@ -31,6 +31,7 @@ class Impresora3D:
     def marca(self, valor: str) -> None:
         self._marca = valor
 
+
     @property
     def modelo(self) -> str:
         return self._modelo
@@ -38,6 +39,7 @@ class Impresora3D:
     @modelo.setter
     def modelo(self, valor: str) -> None:
         self._modelo = valor
+
 
     @property
     def precio_compra(self) -> float:
@@ -47,13 +49,15 @@ class Impresora3D:
     def precio_compra(self, valor: float) -> None:
         self._precio_compra = valor
 
+
     @property
-    def consumo_kw (self) -> int:
+    def consumo_kw (self) -> float:
         return self._consumo_kw
 
     @consumo_kw.setter
-    def consumo_kw (self, valor: int) -> None:
+    def consumo_kw (self, valor: float) -> None:
         self._consumo_kw = valor
+
 
     @property
     def vida_util_horas (self) -> int:
@@ -63,6 +67,7 @@ class Impresora3D:
     def vida_util_horas (self, valor: int) -> None:
         self._vida_util_horas = valor
 
+
     @property
     def coste_mantenimiento (self) -> float:
         return self._coste_mantenimiento
@@ -71,13 +76,15 @@ class Impresora3D:
     def coste_mantenimiento (self, valor: float) -> None:
         self._coste_mantenimiento = valor
 
+
     @property
+    #La amortización la calcularemos de manera dinámica.
     def amortizacion_hora (self) -> float:
         # Coste por hora del desgaste de la impresora
         if self._vida_util_horas <= 0:
             return 0.0
 
-        #Dividimos precio_compra / vida_util y sumamos el coste de mantenimiento de la impresora
+        #Sumamos el coste de mantenimiento de la impresora para conocer el gasto de la propia impresora.
         return round (self._precio_compra / self._vida_util_horas, 4) + self._coste_mantenimiento
 
 
@@ -100,6 +107,7 @@ class Filamento:
     def tipo (self, valor: str) -> None:
         self._tipo = valor
 
+
     @property
     def precio (self) -> float:
         return self._precio
@@ -107,6 +115,7 @@ class Filamento:
     @precio.setter
     def precio (self, valor: float) -> None:
         self._precio = valor
+
 
     @property
     def gramos (self) -> int:
@@ -116,28 +125,12 @@ class Filamento:
     def gramos (self, valor: int) -> None:
         self._gramos = valor
 
+    #El precio por gramo los calcularemos de manera dinámica
     @property
     def precio_gramo(self) -> float:
-        #Calcula automaticamente el precio por gramo
         if self._gramos <= 0:
             #Prevenimos dividir entre 0
             return 0.0
         else:
             return round (self._precio / self._gramos, 4)
 
-
-#Variables temporales hasta tener gestión de las mismas y guardado permanente.
-creality_cr10 = Impresora3D ("Creality", "CR10 v3", 430, 250, 4000, 0.06 )
-anet_a8 = Impresora3D ("Anet", "A8", 150, 200, 2000, 0.05)
-margen_uso_filamento = 0.05
-margen_horas = 0.1
-margen_error = 0.08
-precio_hora_mano_de_obra = 13
-precio_kwh = 0.13
-
-
-pla = Filamento ("PLA", 20, 1000)
-abs_filamento = Filamento ("ABS", 0)
-petg = Filamento ("PETG", 0)
-asa = Filamento ("ASA", 0)
-tpu = Filamento ("TPU", 0)
