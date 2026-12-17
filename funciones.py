@@ -8,7 +8,7 @@ Este archivo contiene todas las funciones necesarias para el funcionamiento del 
 
 from data import MARGEN_ERROR, MARGEN_HORAS, MARGEN_USO_FILAMENTO, PRECIO_HORA_MANO_DE_OBRA,PRECIO_KWH, MARGEN_BENEFICIO, impresoras, filamentos
 from clases import Impresora3D, Filamento
-from utils import crear_menu
+from utils import crear_menu, leer_cadena, leer_int, leer_float
 
 
 def calcular_costes_produccion (impresora: Impresora3D, filamento: Filamento, horas_slicer: float, gramos_slicer: int, horas_mano_de_obra: float)-> dict:
@@ -56,16 +56,82 @@ def calcular_costes_produccion (impresora: Impresora3D, filamento: Filamento, ho
     
 
 def seleccionar_impresora ():
+    """
+    Crea un menú para seleccionar una de las impresoras
+    Args:
+        - None
+
+    Devuelve:
+        - int con el índice donde se encuentra la impresora seleccionada en la lista de impresoras
+    """
 
     lista_impresoras = list (impresoras.keys())
-    indice_impresora = crear_menu (lista_impresoras, "--- Seleccione una impresora de la lista --- ") -1 #Obtenemos la entrada del usuario y le restamos uno para conocer en que índice real de la lista se encuentra la impresora elegida.
+    indice_impresora = crear_menu (lista_impresoras, "--- Seleccione una impresora de la lista --- ") -1 # Obtenemos la entrada del usuario y le restamos uno para conocer en que índice real de la lista se encuentra la impresora elegida.
     
     return impresoras[lista_impresoras[indice_impresora]]
 
 
 def seleccionar_filamento ():
+    """
+    Crea un menú con todos los filamentos almacenados.
+    Args:
+        - None
     
+    Devuelve:
+        - int con el índice donde se encuentra el filamento seleccionado en la lista de filamentos
+    """
+
     lista_filamentos = list (filamentos.keys())
-    indice_filamento = crear_menu (lista_filamentos, "--- Seleccione un filamento de la lista ---") -1 #Obtenemos la entrada del usuario y le restamos uno para conocer en que índice real de la lista se encuentra la impresora elegida.
-            
+    indice_filamento = crear_menu (lista_filamentos, "--- Seleccione un filamento de la lista ---") -1 # Obtenemos la entrada del usuario y le restamos uno para conocer en que índice real de la lista se encuentra la impresora elegida.
+             
     return filamentos[lista_filamentos[indice_filamento]]
+
+
+def agregar_impresora ():
+    """
+    Función para agregar una impresora
+    """
+
+    pass
+
+def modificar_impresora(impresora: Impresora3D):
+    """
+    Modifica una impresora ya seleccionada
+    Args:
+        - impresora: variable de Clase Impresora3D ya seleccionada previamente
+
+    Devuelve:
+        - 
+    """
+    
+    print ("Deje en blanco la respuesta para no modificar ese valor.")
+
+    marca = leer_cadena ("Marca: ")
+    if marca != "":
+        impresora._marca = marca
+    
+    modelo = leer_cadena ("Modelo: ")
+    if modelo != "":
+        impresora._modelo = modelo
+
+    precio_compra = leer_float ("Precio de compra: ")
+    if precio_compra != "":
+        impresora._precio_compra = precio_compra
+
+    consumo = leer_int ("Consumo en vatios: ")
+    if consumo != "":
+        impresora._consumo_vatios == consumo
+
+    vida_util_horas = leer_int ("Vida útil en horas: ")
+    if vida_util_horas != "":
+        impresora._vida_util_horas = vida_util_horas
+
+    coste_mantenimiento = leer_float ("Coste de mantenimiento por horas en euros: ")
+    if coste_mantenimiento != "":
+        impresora._coste_mantenimiento = coste_mantenimiento
+
+def eliminar_impresora():
+    """
+    
+    """
+

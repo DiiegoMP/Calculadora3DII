@@ -7,7 +7,7 @@ Archivo encargado de gestionar los submenus del menú principal.
 """
 
 from data import impresoras, filamentos
-from funciones import seleccionar_impresora, seleccionar_filamento
+from funciones import seleccionar_impresora, seleccionar_filamento, agregar_impresora, modificar_impresora, eliminar_impresora
 from utils import crear_menu, leer_cadena, leer_float, leer_int
 
 
@@ -35,19 +35,26 @@ def submenu_gestion_impresoras():
                 print(impresora)
                 print()
     
+        #OPCION 2 - Agregar impresora
         if opcion == 2:
-            pass
 
+            agregar_impresora()
+
+        #OPCION 3 - Modificar impresora
         if opcion == 3:
         
             impresora_seleccionada = seleccionar_impresora ()
+            modificar_impresora(impresora_seleccionada)
 
+        #OPCION 4 - Eliminar impresora
         if opcion == 4:
             pass
 
         #OPCIÓN 5 - Volver al menú principal
         elif opcion == 5:
             break
+            
+        input ("Pulse intro para continuar...")
 
 def submenu_gestion_filamentos():
     pass

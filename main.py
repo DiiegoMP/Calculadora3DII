@@ -53,6 +53,8 @@ def main():
 
             print (f"\nCoste total de producción: {resultado['coste_total']}€")
             print (f"Precio de venta con un {MARGEN_BENEFICIO*100}% de beneficio: {resultado['precio_venta']}")   
+
+            input ("Pulse intro para continuar...")       
         # FIN OPCIÓN 1
 
         # OPCION 2 - Gestión impresoras

@@ -25,7 +25,7 @@ creality_cr10 = Impresora3D (
     "Creality", #Marca
     "CR10 v3", #Modelo
     430, #Precio de compra
-    250, #Consumo en watios
+    250, #Consumo en vatios
     4000, #Horas de vida útil
     0.06 #Coste mantenimiento por hora
 )
